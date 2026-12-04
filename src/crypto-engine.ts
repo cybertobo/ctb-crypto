@@ -15,6 +15,7 @@
  */
 
 import { IndexedDbSignalStore } from "./signal-store";
+import { SIGNAL_WASM_FILENAME } from "./wasm-asset";
 
 /** libsignal ciphertext message types, as tagged on the wire. */
 export type CiphertextType = "prekey" | "whisper" | "senderkey" | "plaintext";
@@ -418,7 +419,7 @@ export class CryptoEngine {
  * `@cybertobo/signal-wasm` package with zero change to callers — only this loader's
  * body changes (see docs/CRYPTO-P1-IMPLEMENTATION-PLAN.md, option A → option 3).
  */
-const ENGINE_WASM_URL = "/pm/signal-engine_bg.wasm";
+const ENGINE_WASM_URL = `/pm/${SIGNAL_WASM_FILENAME}`;
 
 let enginePromise: Promise<SignalWasmEngine> | null = null;
 

@@ -454,7 +454,7 @@ function __wbg_get_imports() {
                     const a = state0.a;
                     state0.a = 0;
                     try {
-                        return wasm_bindgen_a11d39051ba43c9f___convert__closures_____invoke___js_sys_89fb01fc22c234e5___Function_fn_wasm_bindgen_a11d39051ba43c9f___JsValue_____wasm_bindgen_a11d39051ba43c9f___sys__Undefined___js_sys_89fb01fc22c234e5___Function_fn_wasm_bindgen_a11d39051ba43c9f___JsValue_____wasm_bindgen_a11d39051ba43c9f___sys__Undefined_______true_(a, state0.b, arg0, arg1);
+                        return wasm_bindgen_a11d39051ba43c9f___convert__closures_____invoke___js_sys_58821019bcee98fc___Function_fn_wasm_bindgen_a11d39051ba43c9f___JsValue_____wasm_bindgen_a11d39051ba43c9f___sys__Undefined___js_sys_58821019bcee98fc___Function_fn_wasm_bindgen_a11d39051ba43c9f___JsValue_____wasm_bindgen_a11d39051ba43c9f___sys__Undefined_______true_(a, state0.b, arg0, arg1);
                     } finally {
                         state0.a = a;
                     }
@@ -556,8 +556,8 @@ function wasm_bindgen_a11d39051ba43c9f___convert__closures_____invoke___wasm_bin
     }
 }
 
-function wasm_bindgen_a11d39051ba43c9f___convert__closures_____invoke___js_sys_89fb01fc22c234e5___Function_fn_wasm_bindgen_a11d39051ba43c9f___JsValue_____wasm_bindgen_a11d39051ba43c9f___sys__Undefined___js_sys_89fb01fc22c234e5___Function_fn_wasm_bindgen_a11d39051ba43c9f___JsValue_____wasm_bindgen_a11d39051ba43c9f___sys__Undefined_______true_(arg0, arg1, arg2, arg3) {
-    wasm.wasm_bindgen_a11d39051ba43c9f___convert__closures_____invoke___js_sys_89fb01fc22c234e5___Function_fn_wasm_bindgen_a11d39051ba43c9f___JsValue_____wasm_bindgen_a11d39051ba43c9f___sys__Undefined___js_sys_89fb01fc22c234e5___Function_fn_wasm_bindgen_a11d39051ba43c9f___JsValue_____wasm_bindgen_a11d39051ba43c9f___sys__Undefined_______true_(arg0, arg1, arg2, arg3);
+function wasm_bindgen_a11d39051ba43c9f___convert__closures_____invoke___js_sys_58821019bcee98fc___Function_fn_wasm_bindgen_a11d39051ba43c9f___JsValue_____wasm_bindgen_a11d39051ba43c9f___sys__Undefined___js_sys_58821019bcee98fc___Function_fn_wasm_bindgen_a11d39051ba43c9f___JsValue_____wasm_bindgen_a11d39051ba43c9f___sys__Undefined_______true_(arg0, arg1, arg2, arg3) {
+    wasm.wasm_bindgen_a11d39051ba43c9f___convert__closures_____invoke___js_sys_58821019bcee98fc___Function_fn_wasm_bindgen_a11d39051ba43c9f___JsValue_____wasm_bindgen_a11d39051ba43c9f___sys__Undefined___js_sys_58821019bcee98fc___Function_fn_wasm_bindgen_a11d39051ba43c9f___JsValue_____wasm_bindgen_a11d39051ba43c9f___sys__Undefined_______true_(arg0, arg1, arg2, arg3);
 }
 
 function addToExternrefTable0(obj) {
@@ -859,11 +859,11 @@ async function __wbg_init(module_or_path) {
     }
 
     if (module_or_path === undefined) {
-        // Vendored for Cybertobo (Crypto P1): the .wasm ships as a static asset at
-        // /pm/signal-engine_bg.wasm and the caller (loadSignalEngine) always passes an
+        // Vendored for Cybertobo (Crypto P1): the .wasm ships as a hash-addressed static asset in
+        // /pm/ and the caller (loadSignalEngine) always passes an
         // explicit module_or_path. The original import.meta.url fallback is removed so
         // the bundler never tries to resolve a co-located wasm asset.
-        throw new Error('signal-engine: module_or_path is required (pass the /pm/signal-engine_bg.wasm URL)');
+        throw new Error('signal-engine: module_or_path is required (pass the versioned /pm/ WASM URL)');
     }
     const imports = __wbg_get_imports();
 

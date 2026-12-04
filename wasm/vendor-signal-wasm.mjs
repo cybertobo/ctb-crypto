@@ -4,7 +4,7 @@
 // Copies the wasm-pack output (signal-engine.js / .d.ts / _bg.wasm[.d.ts]) into the
 // app's vendored locations and re-applies the `import.meta.url` neutralization on the
 // JS glue (so the bundler never resolves a co-located wasm; the wasm ships as the
-// static asset /pm/signal-engine_bg.wasm and loadSignalEngine passes the URL).
+// hash-addressed static asset in /pm/ and loadSignalEngine passes the URL).
 //
 // Usage:  node packages/ctb-crypto/wasm/vendor-signal-wasm.mjs [pkgDir] --tag vX.Y.Z
 //   pkgDir defaults to crypto/signal-wasm/pkg (wasm-pack --out-dir). In CI, point it
@@ -37,13 +37,11 @@ const positional = argv.filter((a, i) => a !== "--tag" && i !== tagIdx + 1);
 const pkgDir = resolve(positional[0] ?? join(here, "signal-wasm", "pkg"));
 
 const engineDir = join(repo, "packages", "ctb-crypto", "src", "engine");
-const publicWasm = join(repo, "public", "pm", "signal-engine_bg.wasm");
 
 const copies = [
   ["signal-engine.js", join(engineDir, "signal-engine.js")],
   ["signal-engine.d.ts", join(engineDir, "signal-engine.d.ts")],
   ["signal-engine_bg.wasm.d.ts", join(engineDir, "signal-engine_bg.wasm.d.ts")],
-  ["signal-engine_bg.wasm", publicWasm],
 ];
 
 // The generated glue's wasm-load fallback we must neutralize.
@@ -51,11 +49,11 @@ const FALLBACK =
   "if (module_or_path === undefined) {\n        module_or_path = new URL('signal-engine_bg.wasm', import.meta.url);\n    }";
 const NEUTRALIZED =
   "if (module_or_path === undefined) {\n" +
-  "        // Vendored for Cybertobo (Crypto P1): the .wasm ships as a static asset at\n" +
-  "        // /pm/signal-engine_bg.wasm and the caller (loadSignalEngine) always passes an\n" +
+  "        // Vendored for Cybertobo (Crypto P1): the .wasm ships as a hash-addressed static asset in\n" +
+  "        // /pm/ and the caller (loadSignalEngine) always passes an\n" +
   "        // explicit module_or_path. The original import.meta.url fallback is removed so\n" +
   "        // the bundler never tries to resolve a co-located wasm asset.\n" +
-  "        throw new Error('signal-engine: module_or_path is required (pass the /pm/signal-engine_bg.wasm URL)');\n" +
+  "        throw new Error('signal-engine: module_or_path is required (pass the versioned /pm/ WASM URL)');\n" +
   "    }";
 
 function fail(msg) {
@@ -78,6 +76,12 @@ if (!existsSync(pkgDir)) fail(`pkg dir not found: ${pkgDir}`);
 for (const [name] of copies) {
   if (!existsSync(join(pkgDir, name))) fail(`missing ${name} in ${pkgDir}`);
 }
+
+const wasmSource = join(pkgDir, "signal-engine_bg.wasm");
+if (!existsSync(wasmSource)) fail("missing signal-engine_bg.wasm in artifact");
+const wasmBytes = readFileSync(wasmSource);
+const wasmSha256 = createHash("sha256").update(wasmBytes).digest("hex");
+const publicWasm = join(repo, "public", "pm", `signal-engine_bg.${wasmSha256}.wasm`);
 
 for (const [name, dest] of copies) {
   copyFileSync(join(pkgDir, name), dest);
@@ -109,7 +113,7 @@ if (glue.includes("new URL('signal-engine_bg.wasm', import.meta.url)")) {
 // Record what was ACTUALLY shipped. This is the whole point of the script taking --tag:
 // the manifest is derived from the bytes we just wrote, so it cannot claim a tag whose
 // binary was never vendored. signal-shipped.test.ts asserts manifest == disk == pin.
-const wasmBytes = readFileSync(publicWasm);
+writeFileSync(publicWasm, wasmBytes);
 const manifest = {
   _comment:
     "MACHINE-READABLE RECORD OF THE SHIPPED libsignal BUILD. Written by " +
@@ -119,7 +123,7 @@ const manifest = {
     "the drift this file exists to catch.",
   tag,
   wasmBytes: statSync(publicWasm).size,
-  wasmSha256: createHash("sha256").update(wasmBytes).digest("hex"),
+  wasmSha256,
   vendoredAt: new Date().toISOString().slice(0, 10),
   ciRunId: process.env.CI_RUN_ID ?? "unknown",
 };

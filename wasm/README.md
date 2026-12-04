@@ -13,7 +13,7 @@ Same audited code as mobile's `@signalapp/libsignal-client` — see `docs/CRYPTO
 
 ## Pinned version
 
-`LIBSIGNAL_TAG=v0.108.8` (= npm `@signalapp/libsignal-client@0.108.8`), and v0.108.8 is also the tag the
+`LIBSIGNAL_TAG=v0.109.0` (= npm `@signalapp/libsignal-client@0.109.0`), and v0.109.0 is also the tag the
 **shipped** binary was built from. **Pin, don't float** — bump deliberately with Signal's security
 releases (rationale in `docs/CRYPTO-E2E-SIGNAL.md` §6). Web and mobile must use the **same**
 tag/version for wire compatibility.
@@ -22,6 +22,7 @@ tag/version for wire compatibility.
 
 | Date       | Tag       | Upstream contents                                                                                  | Impact on this engine                                                                                                             |
 | ---------- | --------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-04 | `v0.109.0` | Updates session management in the protocol crate. | Vendored 1,277,289 bytes from CI run `47373258680`. |
 | 2026-12-03 | `v0.108.8` | Updates KEM handling in the protocol crate. | Built by CI run `47112463120`. Vendored Wasm is 1 277 742 bytes. Frozen backup-derivation fixture passed. |
 | 2026-11-21 | `v0.108.5` | Rolls up v0.108.1-v0.108.5. No changes in `rust/protocol` or `rust/crypto`; `rust/core` only bumps its version string. | **No behaviour change.** Wasm byte-identical to v0.108.0 (1 274 922 bytes, same sha256). Built by CI run `44863095958`. |
 | 2026-11-16 | `v0.108.0` | Rolls up v0.107.0 / v0.108.0. `rust/protocol`: last received identity stored in the session; a pre-key message using our own base key is rejected; SPQR v1.7.0; negative test for tampered SenderKeyMessage signatures. BoringSSL v5.4.0. Remaining changes are bridges, keytrans, SVR-B and service APIs this wrapper does not consume. | **Security hardening only.** Wrapper builds unchanged. Wasm 1 276 201 -> 1 274 922 bytes. Backup-derivation compat fixture re-verified (MAC + plaintext round-trip); full PM browser E2E PASS (sealed sender, reactions, multi-device, own-device sync, device revoke, recovery-key restore). |
@@ -36,7 +37,7 @@ tag/version for wire compatibility.
 | 2026-07-31 | `v0.99.2` | (previous shipped build)                                                                             | —                                                                                                                                   |
 
 > A pin bump only changes the **recipe**. The vendored artifacts (`packages/ctb-crypto/src/engine/*`,
-> `public/pm/signal-engine_bg.wasm`) are rebuilt by the `signal-wasm` CI job and re-vendored with
+> `public/pm/signal-engine_bg.<sha256>.wasm`) are rebuilt by the `signal-wasm` CI job and re-vendored with
 > `node packages/ctb-crypto/wasm/vendor-signal-wasm.mjs <artifactDir> --tag vX.Y.Z`. Until that runs, the
 > shipped binary is still the previous tag's build — a green CI run is not "shipped".
 >

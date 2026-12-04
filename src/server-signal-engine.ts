@@ -1,4 +1,5 @@
 import "server-only";
+import { SIGNAL_WASM_FILENAME } from "./wasm-asset";
 
 /**
  * Sealed sender — SERVER-SIDE libsignal, for the certificate-authority operations
@@ -35,7 +36,7 @@ let enginePromise: Promise<ServerSealedEngine> | null = null;
 export async function loadServerSignalEngine(): Promise<ServerSealedEngine> {
   if (enginePromise) return enginePromise;
   enginePromise = (async () => {
-    const wasmPath = path.join(process.cwd(), "public", "pm", "signal-engine_bg.wasm");
+    const wasmPath = path.join(process.cwd(), "public", "pm", SIGNAL_WASM_FILENAME);
     const bytes = await readFile(wasmPath);
     // The vendored glue is wasm-pack `--target web`; its default export is the async
     // init(). Pass the bytes directly (BufferSource) so it never fetches a URL.
