@@ -1,8 +1,8 @@
 {
   "_comment": "MACHINE-READABLE RECORD OF THE SHIPPED libsignal BUILD. Written by vendor-signal-wasm.mjs, asserted by src/kernel/addons/__tests__/signal-shipped.test.ts. Never hand-edit to make the gate pass: the ONLY legitimate way to change this file is to vendor a real CI artifact. A pin bump alone must NOT touch it -- that is exactly the drift this file exists to catch.",
-  "tag": "v0.109.0",
+  "tag": "v0.109.1",
   "wasmBytes": 1277289,
   "wasmSha256": "83efb4886b3d7205e6267d14945d771867e558397f79bd23a91e3158a7d56f6f",
-  "vendoredAt": "2026-12-04",
-  "ciRunId": "47373258680"
+  "vendoredAt": "2026-12-07",
+  "ciRunId": "47777198670"
 }

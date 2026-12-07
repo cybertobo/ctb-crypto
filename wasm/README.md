@@ -9,11 +9,11 @@ Same audited code as mobile's `@signalapp/libsignal-client` — see `docs/CRYPTO
 - `signal-wasm/` — our wrapper crate **source** (`Cargo.toml`, `src/lib.rs`). Not built standalone.
 - `build-signal-wasm.sh` — clones libsignal at the pinned tag, injects the wrapper as the workspace member
   `rust/bridge/wasm`, sets the getrandom wasm backend, runs `wasm-pack`. Output → `signal-wasm/pkg/`.
-- `.github/workflows/signal-wasm.yml` — CI job that runs the build script and uploads the pkg artifact.
+- `.github/workflows/signal-wasm.yml` — CI job on the public `cybertobo/ctb-crypto` mirror that runs the build script and uploads the package artifact. Run candidates with `gh workflow run signal-wasm.yml --repo cybertobo/ctb-crypto -f tag=vX.Y.Z`.
 
 ## Pinned version
 
-`LIBSIGNAL_TAG=v0.109.0` (= npm `@signalapp/libsignal-client@0.109.0`), and v0.109.0 is also the tag the
+`LIBSIGNAL_TAG=v0.109.1` (= npm `@signalapp/libsignal-client@0.109.1`), and v0.109.1 is also the tag the
 **shipped** binary was built from. **Pin, don't float** — bump deliberately with Signal's security
 releases (rationale in `docs/CRYPTO-E2E-SIGNAL.md` §6). Web and mobile must use the **same**
 tag/version for wire compatibility.
@@ -22,6 +22,7 @@ tag/version for wire compatibility.
 
 | Date       | Tag       | Upstream contents                                                                                  | Impact on this engine                                                                                                             |
 | ---------- | --------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-07 | `v0.109.1` | Upstream patch release. | The public [CI build](https://github.com/cybertobo/ctb-crypto/actions/runs/47777198670) produced a 1,277,289-byte WASM file identical to v0.109.0. |
 | 2026-12-04 | `v0.109.0` | Updates session management in the protocol crate. | Vendored 1,277,289 bytes from CI run `47373258680`. |
 | 2026-12-03 | `v0.108.8` | Updates KEM handling in the protocol crate. | Built by CI run `47112463120`. Vendored Wasm is 1 277 742 bytes. Frozen backup-derivation fixture passed. |
 | 2026-11-21 | `v0.108.5` | Rolls up v0.108.1-v0.108.5. No changes in `rust/protocol` or `rust/crypto`; `rust/core` only bumps its version string. | **No behaviour change.** Wasm byte-identical to v0.108.0 (1 274 922 bytes, same sha256). Built by CI run `44863095958`. |
